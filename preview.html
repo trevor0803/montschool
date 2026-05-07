@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montessori One — Website Redesign Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6ef;
+    --cream-warm: #f4ede0;
+    --ink: #2a2825;
+    --ink-soft: #5a554d;
+    --ink-muted: #8a8378;
+    --rule: #e3dccd;
+    --terracotta: #b8492a;
+    --terracotta-dark: #9a3d23;
+    --gold: #c9a572;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 32px 24px;
+    overflow-y: auto;
+    border-right: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .sidebar-header {
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(250,246,239,0.12);
+    margin-bottom: 24px;
+  }
+
+  .sidebar-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .sidebar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .sidebar-title em { font-style: italic; color: var(--gold); }
+
+  .sidebar-sub {
+    font-size: 0.85rem;
+    color: rgba(250,246,239,0.55);
+    line-height: 1.5;
+  }
+
+  .nav-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250,246,239,0.4);
+    margin: 24px 0 10px;
+    padding-left: 12px;
+  }
+  .nav-label:first-of-type { margin-top: 0; }
+
+  .nav-list {
+    list-style: none;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(250,246,239,0.75);
+    transition: background 0.15s, color 0.15s;
+    border: 1px solid transparent;
+    width: 100%;
+    background: none;
+    text-align: left;
+    font-family: inherit;
+  }
+  .nav-item:hover {
+    background: rgba(250,246,239,0.05);
+    color: var(--cream);
+  }
+  .nav-item.active {
+    background: var(--terracotta);
+    color: var(--cream);
+    border-color: var(--terracotta);
+  }
+  .nav-item.active:hover {
+    background: var(--terracotta-dark);
+  }
+
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(250,246,239,0.4);
+    min-width: 18px;
+  }
+  .nav-item.active .nav-num { color: rgba(250,246,239,0.8); }
+
+  /* ===== MAIN ===== */
+  .main {
+    display: flex;
+    flex-direction: column;
+    background: #e8e1d2;
+    min-width: 0;
+  }
+
+  .toolbar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .url-bar {
+    flex: 1;
+    background: var(--cream-warm);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .url-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    flex-shrink: 0;
+  }
+  .url-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .device-btn {
+    background: var(--cream-warm);
+    border: 1px solid var(--rule);
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .device-btn:hover {
+    background: var(--cream);
+    border-color: var(--ink-muted);
+  }
+  .device-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .device-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .frame-wrap {
+    flex: 1;
+    overflow: auto;
+    padding: 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(184,73,42,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,165,114,0.04) 0%, transparent 40%),
+      #e8e1d2;
+  }
+
+  .frame-container {
+    transition: max-width 0.3s ease;
+    width: 100%;
+    max-width: 100%;
+  }
+  .frame-container.mobile {
+    max-width: 380px;
+  }
+
+  iframe {
+    width: 100%;
+    height: calc(100vh - 130px);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--cream);
+    box-shadow: 0 4px 24px rgba(42,40,37,0.08);
+  }
+  .frame-container.mobile iframe {
+    border-radius: 24px;
+    height: calc(100vh - 130px);
+    border: 8px solid var(--ink);
+  }
+
+  /* ===== INTRO OVERLAY ===== */
+  .intro {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,24,20,0.92);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+  .intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .intro-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 48px 44px;
+    max-width: 520px;
+    text-align: center;
+    border: 1px solid var(--rule);
+  }
+  .intro-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+  .intro-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .intro-card h1 em { font-style: italic; color: var(--terracotta); }
+  .intro-card p {
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    font-size: 0.96rem;
+  }
+  .intro-btn {
+    background: var(--terracotta);
+    color: var(--cream);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .intro-btn:hover {
+    background: var(--terracotta-dark);
+    transform: translateY(-1px);
+  }
+
+  /* ===== MOBILE LAYOUT ===== */
+  @media (max-width: 900px) {
+    .app {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+    .sidebar {
+      max-height: 240px;
+      padding: 20px;
+    }
+    .nav-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .frame-wrap { padding: 12px; }
+    iframe { height: calc(100vh - 380px); }
+    .toolbar-controls { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="intro-card">
+    <div class="intro-eyebrow">Website Redesign Preview</div>
+    <h1>Montessori One — <em>full site</em></h1>
+    <p>This is an interactive preview of the redesigned montessorione.com. Click any page on the left to view it. Use the toggle at the top to compare desktop and mobile views.</p>
+    <button class="intro-btn" onclick="document.getElementById('intro').classList.add('hidden')">Begin Preview →</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-eyebrow">Redesign Preview</div>
+      <div class="sidebar-title">Montessori <em>One</em></div>
+      <div class="sidebar-sub">A full site redesign — 9 pages, mobile-ready, professionally typeset.</div>
+    </div>
+
+    <div class="nav-label">Main</div>
+    <ul class="nav-list">
+      <li><button class="nav-item active" data-page="index.html"><span class="nav-num">01</span>Home</button></li>
+      <li><button class="nav-item" data-page="method.html"><span class="nav-num">02</span>Method</button></li>
+      <li><button class="nav-item" data-page="program.html"><span class="nav-num">03</span>Program</button></li>
+      <li><button class="nav-item" data-page="enrollment.html"><span class="nav-num">04</span>Enrollment</button></li>
+      <li><button class="nav-item" data-page="contact.html"><span class="nav-num">05</span>Contact</button></li>
+    </ul>
+
+    <div class="nav-label">Programs</div>
+    <ul class="nav-list">
+      <li><button class="nav-item" data-page="daycare.html"><span class="nav-num">06</span>Daycare in Westlake</button></li>
+      <li><button class="nav-item" data-page="before-after-care.html"><span class="nav-num">07</span>Before & After Care</button></li>
+      <li><button class="nav-item" data-page="kindergarten.html"><span class="nav-num">08</span>Kindergarten</button></li>
+    </ul>
+
+    <div class="nav-label">Locations</div>
+    <ul class="nav-list">
+      <li><button class="nav-item" data-page="thousand-oaks.html"><span class="nav-num">09</span>Thousand Oaks</button></li>
+      <li><button class="nav-item" data-page="agoura-hills.html"><span class="nav-num">10</span>Agoura Hills</button></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="url-bar">
+        <span class="url-dot"></span>
+        <span class="url-text" id="urlText">montessorione.com / home</span>
+      </div>
+      <div class="toolbar-controls">
+        <button class="device-btn active" id="desktopBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg>
+          Desktop
+        </button>
+        <button class="device-btn" id="mobileBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg>
+          Mobile
+        </button>
+      </div>
+    </div>
+
+    <div class="frame-wrap">
+      <div class="frame-container" id="frameContainer">
+        <iframe id="previewFrame" src="index.html" title="Site Preview"></iframe>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const frame = document.getElementById('previewFrame');
+  const urlText = document.getElementById('urlText');
+  const container = document.getElementById('frameContainer');
+  const desktopBtn = document.getElementById('desktopBtn');
+  const mobileBtn = document.getElementById('mobileBtn');
+
+  // Page navigation
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const page = btn.dataset.page;
+      const label = btn.textContent.trim().replace(/^\d+/, '').toLowerCase();
+      frame.src = page;
+      urlText.textContent = 'montessorione.com / ' + label;
+    });
+  });
+
+  // Device toggle
+  desktopBtn.addEventListener('click', () => {
+    container.classList.remove('mobile');
+    desktopBtn.classList.add('active');
+    mobileBtn.classList.remove('active');
+  });
+
+  mobileBtn.addEventListener('click', () => {
+    container.classList.add('mobile');
+    mobileBtn.classList.add('active');
+    desktopBtn.classList.remove('active');
+  });
+</script>
+
+</body>
+</html>
